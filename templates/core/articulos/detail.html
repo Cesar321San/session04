@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Detalle del artículo</h2>
+
+<p><strong>Nombre:</strong> {{ articulo.nombre }}</p>
+<p><strong>Descripción:</strong> {{ articulo.descripcion }}</p>
+<p><strong>Grupo:</strong> {{ articulo.grupo }}</p>
+<p><strong>Línea:</strong> {{ articulo.linea }}</p>
+<p><strong>Stock:</strong> {{ articulo.stock }}</p>
+<p><strong>Precio:</strong> {{ articulo.precio_unitario }}</p>
+
+{% if articulo.imagen %}
+  <img src="{{ articulo.imagen.url }}" width="200">
+{% endif %}
+
+<h3>Listas de precios</h3>
+<ul>
+  {% for lp in listas_precios %}
+  <li>{{ lp.nombre_lista }} — {{ lp.precio }}</li>
+  {% empty %}
+  <li>Sin listas de precios</li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'articulos_list' %}">Volver</a>
+{% endblock %}

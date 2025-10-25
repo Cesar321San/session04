@@ -1,0 +1,21 @@
+# Entorno virtual
+env/
+Cesar/
+venv/
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Archivos estáticos generados
+staticfiles/
+media/
+
+# Configuración local
+*.log
+*.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

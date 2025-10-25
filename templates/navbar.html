@@ -1,0 +1,9 @@
+<nav>
+  <a href="{% url 'home' %}">Inicio</a> |
+  <a href="{% url 'articulos_list' %}">Artículos</a>
+  {% if user.is_authenticated %}
+    | Hola, {{ user.username }} (<a href="{% url 'logout' %}">Salir</a>)
+  {% else %}
+    | <a href="{% url 'accounts:login' %}">Entrar</a>
+  {% endif %}
+</nav>

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Lista de artículos</h2>
+<a href="{% url 'articulo_create' %}">➕ Nuevo artículo</a>
+
+<form method="get" style="margin-top:10px;">
+  <input type="text" name="q" value="{{ search }}" placeholder="Buscar...">
+  <button type="submit">Buscar</button>
+</form>
+
+<table border="1" cellpadding="5" cellspacing="0" style="margin-top:10px;">
+  <tr>
+    <th>Nombre</th>
+    <th>Grupo</th>
+    <th>Línea</th>
+    <th>Stock</th>
+    <th>Precio</th>
+    <th>Acciones</th>
+  </tr>
+  {% for a in articulos %}
+  <tr>
+    <td><a href="{% url 'articulo_detail' a.articulo_id %}">{{ a.nombre }}</a></td>
+    <td>{{ a.grupo }}</td>
+    <td>{{ a.linea }}</td>
+    <td>{{ a.stock }}</td>
+    <td>{{ a.precio_unitario }}</td>
+    <td>
+      <a href="{% url 'articulo_edit' a.articulo_id %}">Editar</a> |
+      <a href="{% url 'articulo_delete' a.articulo_id %}">Eliminar</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6">No hay artículos registrados.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
